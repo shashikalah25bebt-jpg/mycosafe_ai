@@ -1,4 +1,4 @@
-streamit
+streamlit
 google-genai
 python-dotenv
 pillow
