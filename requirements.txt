@@ -1,0 +1,4 @@
+streamit
+google-genai
+python-dotenv
+pillow
