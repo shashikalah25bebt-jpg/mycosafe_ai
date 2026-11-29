@@ -94,7 +94,7 @@ with tab_patient:
             with st.chat_message("assistant"):
                 with st.spinner("Analyzing pharmacology, steroid risk & age protocols..."):
                     response = client.models.generate_content(
-                        model="gemini-2.5-flash",
+                        model="gemini-3.6-flash",
                         contents=contents,
                         config=types.GenerateContentConfig(
                             system_instruction=SYSTEM_PROMPT,
@@ -117,7 +117,7 @@ with tab_doctor:
         if st.button("Generate Safe Tapering & Antifungal Regimen"):
             doc_prompt = f"Generate a structured clinical management note for a dermatologist: Patient used {prior_cream} for {duration_weeks} weeks and presents with {cushing_signs}. Outline safe topical steroid tapering (to prevent rebound flare/adrenal shock), steroid-free systemic/topical antifungal switch, and dietary sodium/sugar management."
             res = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.6-flash",
                 contents=doc_prompt,
                 config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, temperature=0.2)
             )
