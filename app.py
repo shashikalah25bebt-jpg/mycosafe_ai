@@ -93,7 +93,7 @@ with tab_patient:
 
             with st.chat_message("assistant"):
                 with st.spinner("Analyzing pharmacology, steroid risk & age protocols..."):
-                   try:
+                try:
                 response = client.models.generate_content(
                     model="gemini-3.8-flash",
                     contents=contents,
