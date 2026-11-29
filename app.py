@@ -17,7 +17,11 @@ if not api_key:
     st.stop()
 
 client = genai.Client(api_key=api_key)
-
+def ask_gemini(contents, config=None):
+    try:
+        return client.models.generate_content(model="gemini-3.8-flash", contents=contents, config=config)
+    except Exception:
+        return client.models.generate_content(model="gemini-3.6-flash", contents=contents, config=config)
 # 2. Load Curated Clinical Knowledge Base
 with open("knowledge_base.json", "r", encoding="utf-8") as f:
     KNOWLEDGE_BASE = json.load(f)
@@ -92,24 +96,13 @@ with tab_patient:
                 contents.append(Image.open(uploaded_img))
 
             with st.chat_message("assistant"):
-                with st.spinner("Analyzing pharmacology, steroid risk & age protocols..."):
-            try:
-                response = client.models.generate_content(
-                    model="gemini-3.8-flash",
-                    contents=contents,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        temperature=0.2,
-                    ),
-                )
-            except Exception:
-                response = client.models.generate_content(
-                    model="gemini-3.6-flash",
-                    contents=contents,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        temperature=0.2,
-                    ),
+                with st.spinner("Analyzing pharmacology, steroid risk & age protocols..."):                
+                    response = ask_gemini(
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    temperature=0.2,
+                ),
             )
                         
                     st.markdown(response.text)
