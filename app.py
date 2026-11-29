@@ -93,14 +93,25 @@ with tab_patient:
 
             with st.chat_message("assistant"):
                 with st.spinner("Analyzing pharmacology, steroid risk & age protocols..."):
-                    response = client.models.generate_content(
-                        model="gemini-3.6-flash",
-                        contents=contents,
-                        config=types.GenerateContentConfig(
-                            system_instruction=SYSTEM_PROMPT,
-                            temperature=0.2
-                        )
-                    )
+                   try:
+                response = client.models.generate_content(
+                    model="gemini-3.8-flash",
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.2,
+                    ),
+                )
+            except Exception:
+                response = client.models.generate_content(
+                    model="gemini-3.6-flash",
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.2,
+                    ),
+            )
+                        
                     st.markdown(response.text)
                     st.session_state.messages.append({"role": "assistant", "content": response.text})
                     # ==========================================
